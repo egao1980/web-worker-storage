@@ -1,5 +1,5 @@
 (defsystem "web-worker-storage"
-  :version "0.1.0"
+  :version "0.1.1"
   :description "Files that outlive the web worker a Lisp image runs in: a directory of its file system kept in the browser's origin private file system or IndexedDB, over js-bridge-protocol"
   :author "Nikolai Matiushev"
   :license "MIT"

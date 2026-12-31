@@ -70,12 +70,15 @@ const tests = {
     const second = await browser.open(url);
     assert.deepEqual(await second.op('mount'), { failed: 'STORAGE-IN-USE' });
     assert.equal(await second.op('mount', { continue: true }), 'memory');
+    await write(second, 'not kept', 'second');
+    assert.equal(await read(second, 'not kept'), 'second');
     await write(first, 'mine', 'first');
     await flushed(first, kind);
     await first.close();
     await second.reload();
     assert.equal(await second.op('mount'), kind);
     assert.equal(await read(second, 'mine'), 'first');
+    assert.equal(await read(second, 'not kept'), null);
     await second.close();
   },
 
