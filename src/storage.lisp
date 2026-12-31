@@ -36,10 +36,11 @@ RETRY and CONTINUE; the latter has REPORT and returns VALUE."
 that are in it. Sets *STORAGE* to the STORAGE and returns it.
 
 KIND is \"opfs\", which is IndexedDB in a browser without OPFS (see STORAGE-KIND), \"idbfs\"
-or \"memory\", which mounts nothing and calls no JavaScript.
+or \"memory\", which mounts nothing and calls no JavaScript: MOUNT is then an ordinary
+directory, made if it is not there.
 
 Signals STORAGE-IN-USE when another tab has the storage open and STORAGE-UNAVAILABLE when
-there is none; restart CONTINUE goes on with files in memory only."
+there is none; restart CONTINUE goes on with files in memory only, as kind \"memory\"."
   (let ((actual (if (string= kind "memory")
                     kind
                     (call-with-restarts
@@ -50,6 +51,8 @@ there is none; restart CONTINUE goes on with files in memory only."
                          (gethash "kind" (js-call "storage.mount" args))))
                      "Go on with files in memory only."
                      "memory"))))
+    (when (string= actual "memory")
+      (ensure-directories-exist mount))
     (setf *storage* (make-instance 'storage :mount mount :kind actual))))
 
 (defun current-storage (storage)

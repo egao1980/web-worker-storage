@@ -79,6 +79,8 @@ const tests = {
     disk.release = release;
     assert.equal(second('mount').failed, 'STORAGE-IN-USE');
     assert.equal(second('mount', { continue: true }), 'memory');
+    second('write', { via: 'open', file: 'note', text: 'here' });
+    assert.equal(second('read', { via: 'open', file: 'note' }), 'here');
     assert.equal(second('flush'), 'memory');
   },
 
