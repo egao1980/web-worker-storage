@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>web-worker-storage tests</title>
+<link rel="icon" href="data:,">
+<script>
+// ?kind=idbfs asks for IndexedDB. ASK posts a request to the worker and returns its answer.
+const worker = new Worker('worker.js' + location.search);
+const waiting = [];
+worker.onmessage = ({ data }) => waiting.shift()(data);
+worker.onerror = (event) => { window.failed = event.message; };
+window.ask = (request) => new Promise((resolve) => { waiting.push(resolve); worker.postMessage(request); });
+window.op = (name, args) => window.ask({ op: name, args });
+</script>
